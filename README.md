@@ -33,11 +33,45 @@ plugin it integrates with.
 PHP 8.1 or later. ext-json and PCRE (always present). ext-curl is
 recommended; without it the library uses PHP streams.
 
-With Composer:
+With Composer: the package is not on Packagist yet (the listing is
+pending), so tell Composer where it lives first, then require it:
 
 ```sh
+composer config repositories.llm-json-php '{"type": "vcs", "url": "https://github.com/IndianOpinion/llm-json-php", "no-api": true}'
 composer require indianopinion/llm-json-php
 ```
+
+That leaves this in your `composer.json`:
+
+```json
+{
+    "repositories": [
+        {
+            "name": "llm-json-php",
+            "type": "vcs",
+            "url": "https://github.com/IndianOpinion/llm-json-php",
+            "no-api": true
+        }
+    ],
+    "require": {
+        "indianopinion/llm-json-php": "^0.1.0"
+    }
+}
+```
+
+`"no-api": true` makes Composer read the repository with git instead of the
+GitHub API. Without it, an anonymous install fails once the API's limit of
+60 requests an hour is used up, which happens quickly on shared machines and
+CI runners. With it, no GitHub token is needed.
+
+Installing another package that depends on this one? Composer reads
+`repositories` only from your project's own `composer.json`, never from a
+dependency's, so your project needs the entry above as well as the entry for
+that package.
+
+When the Packagist listing is live, the plain
+`composer require indianopinion/llm-json-php` will work and the
+`repositories` entry can go.
 
 Without Composer, copy the repository (or a release archive) into your
 project and require one file:

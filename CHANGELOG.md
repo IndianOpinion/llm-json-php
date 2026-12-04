@@ -6,6 +6,13 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- README: the Composer install now works while the Packagist listing is
+  pending. It adds the GitHub repository as a `vcs` source with
+  `"no-api": true`, so no GitHub token is needed, and says that projects
+  installing a package that depends on this one need the same entry (#4).
+
 ### Not yet
 
 - The OpenAI Responses API as a second wire format.
